@@ -21,8 +21,7 @@ int main(int argc, char *argv[]) {
         close(fds[0]); // Close the read end
         execlp("ls", "ls", (char *) NULL);
 
-        perror("execlp failed");
-        exit(1);
+        exit(0);
     } 
     else if (fork() == 0) {
         // Reader Process

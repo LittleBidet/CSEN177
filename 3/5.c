@@ -9,18 +9,16 @@ int main() {
     char buffer[100];
     
     if (pipe(fds) == -1) {
-        perror("pipe");
-        exit(1);
+        exit(0);
     }
 
     pid_t pid = fork();
 
     if (pid < 0) {
-        perror("fork");
-        exit(1);
+        exit(0);
     }
 
-    if (pid == 0) { // Producer (Child)
+    if (pid == 0) { // Child
         close(fds[0]);
         
         char* messages[] = {"Message 1", "Message 2", "Message 3"};
@@ -30,7 +28,8 @@ int main() {
 
         close(fds[1]);
         exit(0);
-    } else { // Consumer (Parent)
+    } 
+    else { // Parent
         close(fds[1]);
 
         while (read(fds[0], buffer, sizeof(buffer)) > 0) {

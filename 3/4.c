@@ -7,8 +7,7 @@ int main() {
     int fds[2];
 
     if (pipe(fds) == -1) {
-        perror("pipe");
-        exit(1);
+        exit(0);
     }
 
     if (fork() == 0) {
@@ -16,8 +15,7 @@ int main() {
         close(fds[0]);
         close(fds[1]);
         execlp("cat", "cat", "/etc/passwd", NULL);
-        perror("execlp cat");
-        exit(1);
+        exit(0);
     } 
     
     if (fork() == 0) {
@@ -25,8 +23,7 @@ int main() {
         close(fds[1]);
         close(fds[0]);
         execlp("grep", "grep", "root", NULL);
-        perror("execlp grep");
-        exit(1);
+        exit(0);
     } 
     
     close(fds[0]);
